@@ -176,7 +176,8 @@ def load_wikitext2(tokenizer, max_tokens: int | None = None) -> torch.Tensor:
     """
     from datasets import load_dataset
 
-    dataset = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+    # Короткое имя `wikitext` больше не является id репозитория.
+    dataset = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
     text = "\n\n".join(dataset["text"])
     input_ids = tokenizer(text, return_tensors="pt").input_ids
     if max_tokens is not None:

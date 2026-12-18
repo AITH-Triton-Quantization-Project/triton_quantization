@@ -1,0 +1,72 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "dtype": "torch.bfloat16",
+  "model": "C:\\Users\\ebril\\.cache\\llama-3.2-1b-instruct",
+  "backend": "triton",
+  "tokens": 289077,
+  "replaced_layers": 113,
+  "baseline": {
+    "memory": {
+      "linear_layers": 113,
+      "quantized_layers": 0,
+      "linear_bytes": 2471493632,
+      "quantized_bytes": 0,
+      "code_bytes": 0
+    },
+    "reply": "The capital of France is Paris.",
+    "speed": [
+      {
+        "seq_len": 128,
+        "ms": 42.93836975097656,
+        "tokens_per_s": 2981.0167629172474
+      },
+      {
+        "seq_len": 512,
+        "ms": 78.66368103027344,
+        "tokens_per_s": 6508.7216018146755
+      },
+      {
+        "seq_len": 2048,
+        "ms": 682.4970092773438,
+        "tokens_per_s": 3000.7457500341393
+      }
+    ],
+    "perplexity": {
+      "perplexity": 11.497324164698894,
+      "tokens": 289077,
+      "windows": 562
+    }
+  },
+  "triton_int4": {
+    "memory": {
+      "linear_layers": 0,
+      "quantized_layers": 113,
+      "linear_bytes": 0,
+      "quantized_bytes": 656490496,
+      "code_bytes": 617873408
+    },
+    "reply": "The capital of France is Paris.",
+    "speed": [
+      {
+        "seq_len": 128,
+        "ms": 52.0447998046875,
+        "tokens_per_s": 2459.419586209485
+      },
+      {
+        "seq_len": 512,
+        "ms": 90.5533447265625,
+        "tokens_per_s": 5654.125770241288
+      },
+      {
+        "seq_len": 2048,
+        "ms": 729.0306396484375,
+        "tokens_per_s": 2809.2097761317864
+      }
+    ],
+    "perplexity": {
+      "perplexity": 15.118266501865362,
+      "tokens": 289077,
+      "windows": 562
+    }
+  }
+}
